@@ -1,0 +1,132 @@
+{
+ "home": {
+  "t": [
+   "IndiRace – Giancarlo Indirli | Motorsport di tutte le categorie",
+   "IndiRace – Giancarlo Indirli | Motorsport in all its categories"
+  ],
+  "d": [
+   "IndiRace è il sito di Giancarlo Indirli dedicato al motorsport di tutte le categorie: Formula 1, MotoGP, Superbike, rally, endurance, Dakar e kart. Guide, campioni, circuiti italiani ed eventi nella Motor Valley e in Puglia.",
+   "IndiRace is Giancarlo Indirli's website about motorsport in all its categories: Formula 1, MotoGP, Superbike, rallying, endurance, the Dakar and karting. Guides, champions, Italian circuits and events in the Motor Valley and Puglia."
+  ]
+ },
+ "categorie": {
+  "t": [
+   "Le categorie del motorsport",
+   "Motorsport categories"
+  ],
+  "d": [
+   "Formula 1, MotoGP, Superbike, rally, endurance, IndyCar, NASCAR, Formula E, Dakar, kart e corse storiche: come funziona ogni campionato.",
+   "Formula 1, MotoGP, Superbike, rallying, endurance, IndyCar, NASCAR, Formula E, the Dakar, karting and historic racing: how each championship works."
+  ]
+ },
+ "grandi-gare": {
+  "t": [
+   "Le grandi gare del motorsport",
+   "The great races of motorsport"
+  ],
+  "d": [
+   "Le gare che hanno fatto la storia del motorsport e quando si corrono durante l'anno.",
+   "The races that made motorsport history and when they are held during the year."
+  ]
+ },
+ "circuiti": {
+  "t": [
+   "Circuiti italiani: Monza, Mugello, Imola, Misano, Vallelunga",
+   "Italian circuits: Monza, Mugello, Imola, Misano, Vallelunga"
+  ],
+  "d": [
+   "Le piste italiane più famose: storia, lunghezza del giro e curve da conoscere.",
+   "Italy's most famous tracks: history, lap length and the corners to know."
+  ]
+ },
+ "turismo": {
+  "t": [
+   "Eventi e turismo a motore: Motor Valley e Puglia",
+   "Motor events and travel: Motor Valley and Puglia"
+  ],
+  "d": [
+   "Musei, fabbriche, circuiti ed eventi da vivere dal vivo, con un itinerario di tre giorni nella Motor Valley.",
+   "Museums, factories, circuits and live events, with a three-day itinerary in the Motor Valley."
+  ]
+ },
+ "blog": {
+  "t": [
+   "Blog: storie, analisi e guide di motorsport",
+   "Blog: motorsport stories, analysis and guides"
+  ],
+  "d": [
+   "Campioni, regolamenti, analisi delle gare e guide pratiche dal mondo del motorsport.",
+   "Champions, regulations, race analysis and practical guides from the world of motorsport."
+  ]
+ },
+ "galleria": {
+  "t": [
+   "Galleria",
+   "Gallery"
+  ],
+  "d": [
+   "Auto, moto e luoghi del motorsport nelle immagini di IndiRace.",
+   "Cars, bikes and motorsport places in IndiRace's images."
+  ]
+ },
+ "community": {
+  "t": [
+   "Community: kart e piloti amatoriali",
+   "Community: karting and amateur racers"
+  ],
+  "d": [
+   "Lo spazio per piloti amatoriali e dilettanti, team, fornitori e piste: consigli per migliorare, dove correre e vetrina dei servizi.",
+   "The space for amateur and club racers, teams, suppliers and tracks: tips to improve, where to race and a showcase of services."
+  ]
+ },
+ "partner": {
+  "t": [
+   "Partner e sponsor",
+   "Partners and sponsors"
+  ],
+  "d": [
+   "Pacchetti di visibilità per officine, fornitori, hotel, musei e aziende del motorsport.",
+   "Visibility packages for workshops, suppliers, hotels, museums and motorsport companies."
+  ]
+ },
+ "chi-sono": {
+  "t": [
+   "Chi sono: Giancarlo Indirli",
+   "About me: Giancarlo Indirli"
+  ],
+  "d": [
+   "Dalla Puglia alla terra dei motori: la storia di Giancarlo Indirli, cresciuto nell'officina di moto del padre.",
+   "From Puglia to the land of engines: the story of Giancarlo Indirli, who grew up in his father's motorcycle workshop."
+  ]
+ },
+ "glossario": {
+  "t": [
+   "Glossario del motorsport",
+   "Motorsport glossary"
+  ],
+  "d": [
+   "Le parole delle corse spiegate in modo semplice.",
+   "The language of racing explained simply."
+  ]
+ },
+ "contatti": {
+  "t": [
+   "Contatti",
+   "Contact"
+  ],
+  "d": [
+   "Scrivi a Giancarlo Indirli: domande, eventi, collaborazioni e sponsor.",
+   "Write to Giancarlo Indirli: questions, events, collaborations and sponsorship."
+  ]
+ },
+ "privacy": {
+  "t": [
+   "Informativa privacy",
+   "Privacy policy"
+  ],
+  "d": [
+   "Come IndiRace tratta i dati personali di chi visita il sito e usa i moduli.",
+   "How IndiRace handles the personal data of visitors and form users."
+  ]
+ }
+}

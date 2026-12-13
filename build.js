@@ -157,9 +157,17 @@ fs.writeFileSync(path.join(OUT, '404.html'), s404);
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map(u => '  <url><loc>' + SITE + u[0] + '</loc><lastmod>' + u[1] + '</lastmod><priority>' + u[2] + '</priority></url>').join('\n') + '\n</urlset>\n');
 fs.writeFileSync(path.join(OUT, 'robots.txt'), 'User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ' + SITE + '/sitemap.xml\n');
-fs.writeFileSync(path.join(OUT, 'site.webmanifest'), JSON.stringify({ name: 'IndiRace – Giancarlo Indirli', short_name: 'IndiRace', start_url: '/', display: 'browser',
-  background_color: '#24262a', theme_color: '#24262a',
-  icons: [{ src: '/img/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/img/icon-512.png', sizes: '512x512', type: 'image/png' }] }));
+fs.writeFileSync(path.join(OUT, 'site.webmanifest'), JSON.stringify({
+  id: '/', name: 'IndiRace – Giancarlo Indirli', short_name: 'IndiRace',
+  description: 'Il motorsport di tutte le categorie: gare, circuiti, Motor Valley e community per piloti amatoriali.',
+  lang: 'it', dir: 'ltr', start_url: '/', scope: '/', display: 'standalone', orientation: 'any',
+  background_color: '#24262a', theme_color: '#24262a', categories: ['sports', 'news', 'travel'],
+  icons: [{ src: '/img/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: '/img/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: '/img/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }],
+  shortcuts: [{ name: 'Blog', url: '/blog/' }, { name: 'Community', url: '/community/' }, { name: 'Galleria', url: '/galleria/' }] }));
+/* service worker: una versione nuova a ogni pubblicazione, così l'app si aggiorna da sola */
+fs.writeFileSync(path.join(OUT, 'sw.js'), fs.readFileSync(path.join(ROOT, 'src/sw.js'), 'utf8').replace('__VERSION__', String(Date.now())));
 
 /* foto caricate dal pannello: ridimensionate per non appesantire il sito */
 (async () => {
