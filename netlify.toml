@@ -1,0 +1,15 @@
+# IndiRace – impostazioni di Netlify
+[build]
+  command = "npm run build"
+  publish = "dist"
+  # Costruisce il sito solo quando si pubblica davvero (ramo principale):
+  # le bozze salvate nel pannello non fanno partire nessuna pubblicazione.
+  ignore = "if [ \"$CONTEXT\" = \"production\" ]; then exit 1; else exit 0; fi"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
