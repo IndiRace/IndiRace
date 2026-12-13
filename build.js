@@ -7,7 +7,13 @@ const { marked } = require('marked');
 const ROOT = __dirname;
 const OUT = path.join(ROOT, 'dist');
 const SITE = 'https://indirli.it';
-const PM = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/meta.json'), 'utf8'));
+/* I file possono stare in src/ oppure, se caricati senza cartelle, nella cartella principale: si usa quello nella principale */
+function pick(rootName, srcPath) { const r = path.join(ROOT, rootName); return fs.existsSync(r) ? r : path.join(ROOT, srcPath); }
+const TEMPLATE = pick('template.html', 'src/template.html');
+const META = pick('meta.json', 'src/meta.json');
+const SWSRC = pick('sw.js', 'src/sw.js');
+const ROOT_IMAGES = ['og.jpg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'favicon-32.png'];
+const PM = JSON.parse(fs.readFileSync(META, 'utf8'));
 
 const MESI_IT = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
 const MESI_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -79,7 +85,7 @@ if (fs.existsSync(galDir)) {
 }
 
 /* ---------- inserimento nel modello ---------- */
-let base = fs.readFileSync(path.join(ROOT, 'src/template.html'), 'utf8');
+let base = fs.readFileSync(TEMPLATE, 'utf8');
 function put(marker, text) {
   if (!base.includes(marker)) throw new Error('Segnaposto mancante: ' + marker);
   base = base.replace(marker, text);
@@ -133,6 +139,8 @@ function page(pg, title, desc, p, post) {
 rmrf(OUT);
 fs.mkdirSync(OUT, { recursive: true });
 copyDir(path.join(ROOT, 'static'), OUT);
+fs.mkdirSync(path.join(OUT, 'img'), { recursive: true });
+for (const f of ROOT_IMAGES) { const src = path.join(ROOT, f); if (fs.existsSync(src)) fs.copyFileSync(src, path.join(OUT, 'img', f)); }
 
 const today = new Date().toISOString().slice(0, 10);
 const urls = [];
@@ -167,7 +175,7 @@ fs.writeFileSync(path.join(OUT, 'site.webmanifest'), JSON.stringify({
           { src: '/img/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }],
   shortcuts: [{ name: 'Blog', url: '/blog/' }, { name: 'Community', url: '/community/' }, { name: 'Galleria', url: '/galleria/' }] }));
 /* service worker: una versione nuova a ogni pubblicazione, così l'app si aggiorna da sola */
-fs.writeFileSync(path.join(OUT, 'sw.js'), fs.readFileSync(path.join(ROOT, 'src/sw.js'), 'utf8').replace('__VERSION__', String(Date.now())));
+fs.writeFileSync(path.join(OUT, 'sw.js'), fs.readFileSync(SWSRC, 'utf8').replace('__VERSION__', String(Date.now())));
 
 /* foto caricate dal pannello: ridimensionate per non appesantire il sito */
 (async () => {
